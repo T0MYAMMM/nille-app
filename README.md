@@ -1,114 +1,92 @@
 # Nille
 
-Nille ("The Ocean in Your Pocket") is a cross-platform mobile application for
-ornamental fish hobbyists. It helps users identify ornamental fish species,
-keep track of their personal aquariums, manage feeding and maintenance
-reminders, and explore a curated fish encyclopedia. Authentication, user
-profiles, image uploads, and persistent data are powered by Firebase.
+**Nille** ("The Ocean in Your Pocket") is a cross-platform mobile app for ornamental-fish
+hobbyists. Identify species, manage personal aquariums, log water tests, schedule
+feeding/maintenance reminders, and browse a curated encyclopedia rooted in Indonesia's
+tropical biodiversity.
 
-## Architecture / Tech Stack
+> v2 is a ground-up rewrite. The legacy JS/Redux/SDK 48 codebase has been retired; this
+> tree targets Expo SDK 54, React Native 0.76, strict TypeScript, and an offline-first
+> data layer.
 
-- **Runtime:** React Native 0.71 via Expo SDK 48
-- **Language:** JavaScript (ES Modules)
-- **Navigation:** React Navigation (native stack, bottom tabs, drawer, top tabs)
-- **State management:** Redux + Redux Thunk
-- **Styling:** NativeWind (Tailwind CSS for React Native) and React Native StyleSheet
-- **Backend services:** Firebase Auth, Cloud Firestore, Realtime Database, Cloud Storage
-- **Other:** Axios, Moment, Expo Image Picker, React Native Paper, Heroicons
+## Tech stack
 
-## Project Structure
+| Concern              | Choice                                            |
+| -------------------- | ------------------------------------------------- |
+| Framework            | Expo SDK 54 + React Native 0.76 (New Arch)        |
+| Language             | TypeScript (strict, `noUncheckedIndexedAccess`)   |
+| Navigation           | Expo Router v4 (file-based, typed routes)         |
+| Server/async state   | TanStack Query v5                                 |
+| Client state         | Zustand v5                                        |
+| KV storage           | react-native-mmkv                                 |
+| Relational storage   | Expo SQLite + Drizzle ORM                         |
+| Backend              | Firebase (Auth, Firestore, Storage)               |
+| Styling              | NativeWind v4 (Tailwind v3.4)                     |
+| Animation            | Reanimated 3 + Moti                               |
+| Lists                | @shopify/flash-list                               |
+| Notifications        | expo-notifications                                |
+| Lint / format        | ESLint (expo + ts) / Prettier + tailwind plugin   |
+
+## Architecture
+
+Feature-driven, strict separation of concerns:
 
 ```
 nille-app/
-├── App.js                       # Root component: fonts, Redux provider, navigation
-├── app.json                     # Expo app configuration
-├── babel.config.js
-├── eas.json                     # EAS Build profiles
-├── package.json
-├── tailwind.config.js
-├── .env.example                 # Template for Firebase environment variables
-├── assets/                      # Fonts, images, icons (bundled with the app)
-└── src/
-    ├── components/              # Reusable UI components (cards, buttons, drawer, etc.)
-    ├── constants/               # Static enums and constants
-    ├── data/                    # Seed and sample JSON / JS data
-    ├── lib/
-    │   └── firebase.js          # Firebase client initialization (env-driven)
-    ├── navigation/              # Stack, tab, and drawer navigators
-    ├── screens/                 # Screen-level components (one per route)
-    ├── store/                   # Redux store and feature reducers
-    │   └── auth/                # Auth actions and reducer
-    ├── theme/                   # Color palette and theme tokens
-    └── utils/                   # Helpers (e.g. window dimensions)
+├── app/                          # Expo Router routes (UI only)
+│   ├── _layout.tsx               # Providers, font loading, splash
+│   ├── (tabs)/                   # Bottom-tab group
+│   └── +not-found.tsx
+├── src/
+│   ├── components/ui/            # Decoupled presentational primitives
+│   ├── features/                 # Feature modules (database, tanks, dashboard, auth)
+│   │   └── <feature>/
+│   │       ├── components/
+│   │       ├── hooks/
+│   │       ├── data/             # Seed data, repositories
+│   │       └── api/              # TanStack Query hooks + Firebase calls
+│   ├── hooks/                    # Cross-feature reusable React hooks
+│   ├── helpers/                  # Domain-specific formatters (pH, temp, dates)
+│   ├── utils/                    # Pure utilities (no React, no domain)
+│   ├── lib/                      # Third-party adapters
+│   │   ├── firebase/             # App / Auth / Firestore / Storage initializers
+│   │   ├── query/                # TanStack Query provider + client
+│   │   └── storage/              # MMKV stores + key registry
+│   ├── stores/                   # Zustand stores (UI / session / preferences)
+│   ├── theme/                    # Color, typography, spacing tokens
+│   └── types/                    # Canonical domain types
+├── assets/                       # Fonts, images, icons
+├── global.css                    # Tailwind entry consumed by NativeWind
+├── tailwind.config.js            # Tropical-biodiversity palette
+└── app.json                      # Expo config (scheme: nille://)
 ```
 
-## Local Setup & Installation
+## Setup
 
-### Prerequisites
-- Node.js 18 or newer
-- npm (bundled with Node)
-- Expo CLI (invoked via `npx`; no global install required)
-- A Firebase project with Authentication, Firestore, Realtime Database, and
-  Cloud Storage enabled
-- For device builds: Android Studio (Android) and/or Xcode (iOS)
+Requires **Node 20+**.
 
-### Steps
-1. Clone the repository and install dependencies:
-   ```bash
-   git clone https://github.com/T0MYAMMM/nille-app.git
-   cd nille-app
-   npm install
-   ```
-2. Create a local environment file from the template and fill in the values
-   from your Firebase project's web app configuration:
-   ```bash
-   cp .env.example .env
-   ```
-   Required variables:
-   - `EXPO_PUBLIC_FIREBASE_API_KEY`
-   - `EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN`
-   - `EXPO_PUBLIC_FIREBASE_PROJECT_ID`
-   - `EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET`
-   - `EXPO_PUBLIC_FIREBASE_DATABASE_URL`
-3. Start the Metro bundler:
-   ```bash
-   npx expo start
-   ```
-
-## Usage
-
-From the Metro bundler prompt:
-
-- Press `a` to launch the app in an Android emulator or connected device.
-- Press `i` to launch the app in an iOS simulator (macOS only).
-- Press `w` to open the web build.
-- Scan the QR code with the Expo Go app on a physical device for the fastest
-  iteration loop.
+```bash
+git clone https://github.com/T0MYAMMM/nille-app.git
+cd nille-app
+npm install
+cp .env.example .env             # fill with your Firebase web-app config
+npx expo start
+```
 
 Useful scripts:
 
 ```bash
-npm run start     # Start Expo dev server
-npm run android   # Build and run on Android
-npm run ios       # Build and run on iOS
-npm run web       # Run in the browser
+npm run typecheck   # tsc --noEmit
+npm run lint        # ESLint over .ts/.tsx
+npm run format      # Prettier write
+npm run db:generate # Drizzle migration generation (Phase 2)
 ```
 
-The app boots into the authentication flow (`GetStarted` → `SignIn` / `SignUp`)
-and, once authenticated, into the main drawer with bottom tabs for Home,
-Aquarium, Search, ChatBot, and Premium.
+## Migration roadmap
 
-## Future Improvements
-
-- Migrate the codebase to TypeScript and add strict type checking.
-- Replace the legacy `redux` API with Redux Toolkit slices and RTK Query.
-- Consolidate the duplicated fish data sources in `src/data/` into a single
-  canonical dataset sourced from Firestore.
-- Introduce automated testing (Jest + React Native Testing Library) and a CI
-  pipeline (lint, type-check, test, EAS Build).
-- Add an ESLint + Prettier configuration with a shared rule set.
-- Implement the planned ChatBot, Fish Scanner, and Premium subscription
-  features behind feature flags.
-- Rotate the Firebase API key that was previously committed to this repository
-  and rewrite history with `git filter-repo` to purge it.
-- Externalize remaining hardcoded strings to support internationalization.
+- [x] **Phase 1** — Foundation: SDK 54, strict TS, Expo Router, NativeWind v4, theme tokens
+- [ ] **Phase 2** — Data layer: Drizzle schema, MMKV adapter, repository pattern, Firebase wiring
+- [ ] **Phase 3** — Fish Database: seed import, search/filter, detail, compatibility
+- [ ] **Phase 4** — My Tanks: CRUD, water logs, residents, feeding reminders
+- [ ] **Phase 5** — Dashboard + Auth: glance home, Firebase Auth, profile
+- [ ] **Phase 6** — Polish: micro-interactions, a11y, splash/icon, EAS profiles
