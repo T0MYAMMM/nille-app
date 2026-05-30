@@ -16,7 +16,7 @@ import {HomeIcon as HomeSolid, HeartIcon as HeartSolid, ChatBubbleOvalLeftIcon a
 
 //Firebase
 import { get, ref } from 'firebase/database';
-import { db, auth, firestoreDb } from '../firebaseConfig'; 
+import { db, auth, firestoreDb } from '../lib/firebase'; 
 import { doc, getDoc } from 'firebase/firestore';
 
 // Screen

@@ -3,7 +3,7 @@ import React, {useState} from 'react';
 import CustomButton from '../components/CustomButton';
 import { useNavigation } from '@react-navigation/native';
 import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
-import { app } from '../firebaseConfig';
+import { app } from '../lib/firebase';
 import { themeColors } from '../theme';
 
 const ConfirmEmailScreen = () => {

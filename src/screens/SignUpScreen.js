@@ -3,7 +3,7 @@ import React, {useState} from 'react';
 import CustomInput from '../components/CustomInput';
 import CustomButton from '../components/CustomButton';
 import SocialSignInButtons from '../components/SocialSignInButtons';
-import { app, firestoreDb, db } from '../firebaseConfig';
+import { app, firestoreDb, db } from '../lib/firebase';
 import { doc, setDoc } from 'firebase/firestore';
 import { ref, set } from 'firebase/database';
 import { themeColors } from '../theme';

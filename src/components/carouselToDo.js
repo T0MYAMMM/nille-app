@@ -6,7 +6,7 @@ import { themeColors } from "../theme";
 import Checkbox from 'expo-checkbox';
 
 import { ref, onValue } from 'firebase/database';
-import { db, auth, firestoreDb } from '../firebaseConfig';
+import { db, auth, firestoreDb } from '../lib/firebase';
 
 const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 

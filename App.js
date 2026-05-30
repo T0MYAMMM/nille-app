@@ -1,11 +1,11 @@
 import React from 'react';
 import { Provider } from 'react-redux';
-import store from './store/store';
-import { SafeAreaView, StyleSheet, Text } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { useFonts } from 'expo-font';
 import Spinner from 'react-native-loading-spinner-overlay';
 
-import AppNavigation from './navigation/AppNavigation';
+import store from './src/store/store';
+import AppNavigation from './src/navigation/AppNavigation';
 
 const App = () => {
   const [fontsLoaded] = useFonts({
@@ -22,7 +22,6 @@ const App = () => {
   return (
     <Provider store={store}>
       <Spinner
-        // Spinner akan ditampilkan jika fonts belum dimuat
         visible={!fontsLoaded}
         textContent={'Loading...'}
         textStyle={styles.spinnerTextStyle}

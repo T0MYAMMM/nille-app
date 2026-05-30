@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useContext } from 'react';
 import { View, StyleSheet, Text, Image, ScrollView, TouchableOpacity } from 'react-native';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
-import { storage } from '../firebaseConfig';
+import { storage } from '../lib/firebase';
 import { getDownloadURL, ref, listAll } from 'firebase/storage';
 import CustomButton from '../components/CustomButton';
 

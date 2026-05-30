@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, Image, TouchableOpacity, TextInput, FlatList } from 'react-native';
-import { db } from '../firebaseConfig.js';
+import { db } from '../lib/firebase';
 import { onValue, ref } from 'firebase/database';
 import CustomButton from '../components/CustomButton.js';
 import { MagnifyingGlassIcon as MagnifyingGlassSolid } from 'react-native-heroicons/solid';

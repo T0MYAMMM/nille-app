@@ -3,7 +3,7 @@ import React, {useState} from 'react';
 import CustomInput from '../components/CustomInput';
 import CustomButton from '../components/CustomButton';
 import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
-import { app } from '../firebaseConfig';
+import { app } from '../lib/firebase';
 
 const ForgotPasswordScreen = ({navigation}) => {
     const [email, setEmail] = useState('');   

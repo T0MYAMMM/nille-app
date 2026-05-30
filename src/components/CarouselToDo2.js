@@ -5,7 +5,7 @@ import Carousel from "react-native-snap-carousel";
 import { themeColors } from "../theme";
 import Checkbox from 'expo-checkbox';
 
-import { db, auth } from '../firebaseConfig.js';
+import { db, auth } from '../lib/firebase';
 import { onValue, ref, push, set } from 'firebase/database';
 
 const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];

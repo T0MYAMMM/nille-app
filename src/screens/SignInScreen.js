@@ -6,7 +6,7 @@ import CustomButton from '../components/CustomButton';
 import SocialSignInButtons from '../components/SocialSignInButtons';
 import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
 import { setDoc, doc } from 'firebase/firestore';
-import { firestoreDb, auth, db } from '../firebaseConfig';
+import { firestoreDb, auth, db } from '../lib/firebase';
 //import { GoogleSignIn } from 'expo-google-app-auth';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { themeColors } from '../theme';
