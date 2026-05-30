@@ -66,6 +66,7 @@ export default function RootLayout() {
           <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen name="(tabs)" />
             <Stack.Screen name="fish" />
+            <Stack.Screen name="tanks" />
             <Stack.Screen name="+not-found" />
           </Stack>
         </QueryProvider>
