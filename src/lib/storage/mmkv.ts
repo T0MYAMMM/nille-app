@@ -7,6 +7,7 @@ export const StorageKeys = {
   onboardingCompleted: 'onboarding.completed',
   themePreference: 'theme.preference',
   lastViewedTankId: 'tanks.lastViewedId',
+  fishSeedVersion: 'fish.seedVersion',
 } as const;
 
 export type StorageKey = (typeof StorageKeys)[keyof typeof StorageKeys];
@@ -22,6 +23,12 @@ export const storage = {
     return appStorage.getBoolean(key);
   },
   setBool(key: StorageKey, value: boolean): void {
+    appStorage.set(key, value);
+  },
+  getNumber(key: StorageKey): number | undefined {
+    return appStorage.getNumber(key);
+  },
+  setNumber(key: StorageKey, value: number): void {
     appStorage.set(key, value);
   },
   remove(key: StorageKey): void {

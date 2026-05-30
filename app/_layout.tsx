@@ -17,9 +17,10 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { Text } from '@/components/ui/Text';
+import { useAuthListener } from '@/hooks/useAuthListener';
+import { useSeedFishDatabase } from '@/hooks/useSeedFishDatabase';
 import { useDbMigrations } from '@/lib/db';
 import { QueryProvider } from '@/lib/query/QueryProvider';
-import { useAuthListener } from '@/hooks/useAuthListener';
 
 SplashScreen.preventAutoHideAsync().catch(() => {
   /* splash may already be hidden; ignore */
@@ -35,9 +36,13 @@ export default function RootLayout() {
   });
 
   const { success: dbReady, error: dbError } = useDbMigrations();
+  const seed = useSeedFishDatabase(dbReady);
   useAuthListener();
 
-  const bootReady = (fontsLoaded || fontError !== null) && (dbReady || dbError !== undefined);
+  const fontsResolved = fontsLoaded || fontError !== null;
+  const dbResolved = dbReady || dbError !== undefined;
+  const seedResolved = seed.state === 'ready' || seed.state === 'failed';
+  const bootReady = fontsResolved && dbResolved && (!dbReady || seedResolved);
 
   useEffect(() => {
     if (bootReady) {
@@ -50,16 +55,7 @@ export default function RootLayout() {
   }
 
   if (dbError) {
-    return (
-      <View className="flex-1 items-center justify-center bg-surface px-6">
-        <Text variant="title" className="text-reef-600">
-          Database initialization failed
-        </Text>
-        <Text variant="body" className="mt-2 text-center text-surface-ink-muted">
-          {dbError.message}
-        </Text>
-      </View>
-    );
+    return <FatalError title="Database initialization failed" message={dbError.message} />;
   }
 
   return (
@@ -69,10 +65,24 @@ export default function RootLayout() {
           <StatusBar style="auto" />
           <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="fish" />
             <Stack.Screen name="+not-found" />
           </Stack>
         </QueryProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
+  );
+}
+
+function FatalError({ title, message }: { title: string; message: string }) {
+  return (
+    <View className="flex-1 items-center justify-center bg-surface px-6">
+      <Text variant="title" className="text-reef-600">
+        {title}
+      </Text>
+      <Text variant="body" className="mt-2 text-center text-surface-ink-muted">
+        {message}
+      </Text>
+    </View>
   );
 }
