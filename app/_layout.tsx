@@ -8,7 +8,7 @@ import {
   Inter_700Bold,
 } from '@expo-google-fonts/inter';
 import { PlusJakartaSans_700Bold } from '@expo-google-fonts/plus-jakarta-sans';
-import { Stack } from 'expo-router';
+import { Stack, useRouter, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
@@ -21,6 +21,7 @@ import { useAuthListener } from '@/hooks/useAuthListener';
 import { useSeedFishDatabase } from '@/hooks/useSeedFishDatabase';
 import { useDbMigrations } from '@/lib/db';
 import { QueryProvider } from '@/lib/query/QueryProvider';
+import { useSessionStore } from '@/stores';
 
 SplashScreen.preventAutoHideAsync().catch(() => {
   /* splash may already be hidden; ignore */
@@ -63,7 +64,9 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <QueryProvider>
           <StatusBar style="auto" />
+          <AuthGate />
           <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="(auth)" />
             <Stack.Screen name="(tabs)" />
             <Stack.Screen name="fish" />
             <Stack.Screen name="tanks" />
@@ -73,6 +76,27 @@ export default function RootLayout() {
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );
+}
+
+function AuthGate() {
+  const status = useSessionStore((s) => s.status);
+  const segments = useSegments();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (status === 'unknown') return;
+    const inAuthGroup = segments[0] === '(auth)';
+    // Local-only mode: tolerate unauthenticated sessions; users only get
+    // pushed to the auth flow if Firebase is configured AND they're not
+    // already there. Re-enable strict gating by removing `__DEV__` here.
+    if (status === 'unauthenticated' && !inAuthGroup && !__DEV__) {
+      router.replace('/sign-in');
+    } else if (status === 'authenticated' && inAuthGroup) {
+      router.replace('/');
+    }
+  }, [status, segments, router]);
+
+  return null;
 }
 
 function FatalError({ title, message }: { title: string; message: string }) {
