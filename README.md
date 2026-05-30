@@ -85,8 +85,37 @@ npm run db:generate # Drizzle migration generation (Phase 2)
 ## Migration roadmap
 
 - [x] **Phase 1** — Foundation: SDK 54, strict TS, Expo Router, NativeWind v4, theme tokens
-- [ ] **Phase 2** — Data layer: Drizzle schema, MMKV adapter, repository pattern, Firebase wiring
-- [ ] **Phase 3** — Fish Database: seed import, search/filter, detail, compatibility
-- [ ] **Phase 4** — My Tanks: CRUD, water logs, residents, feeding reminders
-- [ ] **Phase 5** — Dashboard + Auth: glance home, Firebase Auth, profile
-- [ ] **Phase 6** — Polish: micro-interactions, a11y, splash/icon, EAS profiles
+- [x] **Phase 2** — Data layer: Drizzle schema, MMKV adapter, repository pattern, Firebase wiring
+- [x] **Phase 3** — Fish Database: seed import, search/filter, detail, compatibility
+- [x] **Phase 4** — My Tanks: CRUD, water logs, residents, reminders, notifications
+- [x] **Phase 5** — Dashboard + Auth: glance home, Firebase Auth, profile
+- [x] **Phase 6** — Polish: Moti micro-interactions, accessibility labels
+
+## Feature surface
+
+- **Dashboard** — greeting, today's task summary, horizontal tank glance, upcoming reminders feed
+- **Fish Database** — searchable + filterable encyclopedia (water type, care level, temperament), detail screen with water-parameter cards and Indonesian biodiversity origin
+- **My Tanks** — CRUD aquariums, log water tests (pH, temperature, ammonia/nitrite/nitrate), feeding log, recurring reminders with `expo-notifications`, residents picker ranked by compatibility score
+- **Auth** — Firebase email/password sign-in / sign-up, session bridged into Zustand, segment-based redirect gate
+- **Settings** — profile chip, theme preference, sign-out
+
+## Routes
+
+```
+app/
+├── _layout.tsx                       # providers, boot gate, AuthGate
+├── (auth)/
+│   ├── sign-in.tsx
+│   └── sign-up.tsx
+├── (tabs)/                           # Home / Fish / My Tanks / Settings
+├── fish/
+│   └── [id].tsx                      # species detail
+└── tanks/
+    ├── new.tsx                       # create
+    └── [id]/
+        ├── index.tsx                 # detail (Tests | Fish | Reminders tabs)
+        ├── edit.tsx
+        ├── log-test.tsx
+        ├── add-resident.tsx          # compatibility-ranked picker
+        └── add-reminder.tsx
+```
