@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { Link } from 'expo-router';
+import { MotiView } from 'moti';
 import { Pressable, View } from 'react-native';
 
 import { Text } from '@/components/ui/Text';
@@ -10,6 +11,7 @@ import type { Tank } from '@/types';
 
 type TankCardProps = {
   tank: Tank;
+  index?: number;
 };
 
 const WATER_LABEL: Record<Tank['waterType'], string> = {
@@ -18,12 +20,18 @@ const WATER_LABEL: Record<Tank['waterType'], string> = {
   saltwater: 'Saltwater',
 };
 
-export function TankCard({ tank }: TankCardProps) {
+export function TankCard({ tank, index = 0 }: TankCardProps) {
   return (
+    <MotiView
+      from={{ opacity: 0, translateY: 10 }}
+      animate={{ opacity: 1, translateY: 0 }}
+      transition={{ type: 'timing', duration: 280, delay: Math.min(index, 6) * 32 }}
+    >
     <Link href={{ pathname: '/tanks/[id]', params: { id: tank.id } }} asChild>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${tank.name} details`}
+        accessibilityLabel={`${tank.name}, ${tank.waterType}, ${formatTankSize(tank.capacityLiters)}`}
+        accessibilityHint="Opens tank details"
         className="mb-3 overflow-hidden rounded-xl2 border border-surface-subtle bg-surface active:opacity-90"
       >
         <View className="h-32 w-full bg-ocean-100">
@@ -58,5 +66,6 @@ export function TankCard({ tank }: TankCardProps) {
         </View>
       </Pressable>
     </Link>
+    </MotiView>
   );
 }

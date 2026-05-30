@@ -37,7 +37,7 @@ export default function MyTanksScreen() {
       <FlashList
         data={data ?? []}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => <TankCard tank={item} />}
+        renderItem={({ item, index }) => <TankCard tank={item} index={index} />}
         estimatedItemSize={180}
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 12, paddingBottom: 40 }}
         ListEmptyComponent={

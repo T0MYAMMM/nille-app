@@ -47,7 +47,7 @@ export default function FishDatabaseScreen() {
       <FlashList
         data={data ?? []}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => <FishCard species={item} />}
+        renderItem={({ item, index }) => <FishCard species={item} index={index} />}
         estimatedItemSize={108}
         contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32 }}
         ListEmptyComponent={
