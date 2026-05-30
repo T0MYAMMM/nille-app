@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, FlatList, TextInput, TouchableOpacity } from 'react-native';
 import axios from 'axios';
 import { themeColors } from '../theme';
-import { firestoreDb } from '../firebaseConfig';
+import { firestoreDb } from '../lib/firebase';
 import { doc, getDoc } from 'firebase/firestore';
 
 const ChatBotScreen = () => {

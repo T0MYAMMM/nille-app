@@ -3,7 +3,7 @@ import { View, StyleSheet, Text, Image, ScrollView, useWindowDimensions, Touchab
 import { useNavigation } from '@react-navigation/native';
 import CustomButton from '../components/CustomButton';
 
-import { auth } from '../firebaseConfig';
+import { auth } from '../lib/firebase';
 import { getAuth, signOut } from 'firebase/auth';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 

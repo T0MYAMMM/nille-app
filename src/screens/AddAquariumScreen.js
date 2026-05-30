@@ -9,7 +9,7 @@ import AquariumSelectionStep from './AquariumSelectionStep';
 import FishSelectionStep from './FishSelectionStep';
 import ReminderSettingStep from './ReminderSettingStep';
 
-import { app, db, auth, firestoreDb } from '../firebaseConfig';
+import { app, db, auth, firestoreDb } from '../lib/firebase';
 import { doc, getDoc } from 'firebase/firestore';
 import { ref, set, push } from 'firebase/database';
 

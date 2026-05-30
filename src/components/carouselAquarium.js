@@ -5,7 +5,7 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
 
 import { ref, onValue } from 'firebase/database';
-import { db, auth, firestoreDb } from '../firebaseConfig';
+import { db, auth, firestoreDb } from '../lib/firebase';
 
 import CustomButton from './CustomButton';
 

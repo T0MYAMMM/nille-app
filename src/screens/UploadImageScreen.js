@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Alert, Image } from 'react-native';
 import React, { useState, useEffect, useContext } from 'react';
 import * as ImagePicker from 'expo-image-picker';
-import { storage } from '../firebaseConfig';
+import { storage } from '../lib/firebase';
 import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import moment from 'moment';
 import CustomButton from '../components/CustomButton';

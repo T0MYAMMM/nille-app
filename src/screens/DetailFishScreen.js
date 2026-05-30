@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image, Animated, Dimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { get, ref, onValue } from 'firebase/database';
-import { db } from '../firebaseConfig';
+import { db } from '../lib/firebase';
 import { themeColors } from '../theme';
 
 const { width: screenWidth } = Dimensions.get('window');

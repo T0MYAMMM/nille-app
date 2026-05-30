@@ -1,6 +1,7 @@
 {
-  "name": "authentication5",
+  "name": "nille-app",
   "version": "1.0.0",
+  "description": "Nille: an ornamental fish and aquarium companion app built with Expo and Firebase.",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "expo start",

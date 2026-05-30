@@ -15,7 +15,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import { themeColors } from '../theme';
 
-import { auth, firestoreDb } from '../firebaseConfig';
+import { auth, firestoreDb } from '../lib/firebase';
 import { signOut } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import { ref, set, push } from 'firebase/database';

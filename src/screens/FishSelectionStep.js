@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ScrollView, View, Button, Text, StyleSheet, TouchableOpacity, TextInput, Image, SafeAreav } from 'react-native';
 import { themeColors } from '../theme';
-import { db } from '../firebaseConfig.js';
+import { db } from '../lib/firebase';
 import { onValue, ref } from 'firebase/database';
 import { MagnifyingGlassIcon as MagnifyingGlassSolid } from 'react-native-heroicons/solid';
 

@@ -2,7 +2,7 @@ import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import React, { useState } from 'react';
 import CustomInput from '../components/CustomInput';
 import CustomButton from '../components/CustomButton';
-import { app } from '../firebaseConfig';
+import { app } from '../lib/firebase';
 import { themeColors } from '../theme';
 
 const ResetPasswordScreen = ({ route, navigation }) => {
